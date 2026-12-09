@@ -1,0 +1,32 @@
+You are given an integer N. Your task is to return the integer formed by replacing every digit 0 with 1 in the decimal representation of N.
+Example 1:
+Input: N = 102003
+Output: 112113
+Explanation: 0s at 2nd, 4th and 5th positions are replaced with 1.
+Example 2:
+Input: N = 204
+Output: 214
+Explanation: 0 in the second digit is replaced with 1.   
+
+
+SOL:-
+class Solution {
+public:
+    int replaceZerosWithOnes(int N) {
+        // Your code goes here
+       int dum = N,n=0;
+       long long mul=1;
+        while(dum>0)
+        {
+            n=dum%10;
+            if(n==0)
+            {
+               
+               N=N+mul; 
+            }  
+            mul=mul*10;      
+            dum = dum/10;
+        }
+        return N;
+    }
+};
