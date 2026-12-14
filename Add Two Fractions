@@ -1,0 +1,48 @@
+-------------------------------------------------------------------------------------------------------------------------------------------
+QUE:-  Add Two Fractions
+-------------------------------------------------------------------------------------------------------------------------------------------
+You are given two fractions as strings in the form "a/b" and "c/d" where a, b, c, and d are positive integers and b ≠ 0, d ≠ 0.
+Your task is to add the two fractions and return their sum in the simplest form as a string "x/y".
+
+Example 1:
+Input: frac1 = "3/4", frac2 = "1/7"
+Output: "25/28"
+Explanation: 3/4 + 1/7 = (3×7 + 1×4)/(4×7) = 25/28
+
+Example 2:
+Input: frac1 = "5/2", frac2 = "1/2"
+Output: "3/1"
+Explanation: 5/2 + 1/2 = 6/2 = 3/1
+
+-------------------------------------------------------------------------------------------------------------------------------------------
+ANS:-
+-------------------------------------------------------------------------------------------------------------------------------------------
+class Solution {
+public:
+    string addFractions(string frac1, string frac2) {
+       // Your code goes here
+       long long a, b, c, d;
+        char slash;
+
+        stringstream ss1(frac1);
+        ss1 >> a >> slash >> b;
+
+        stringstream ss2(frac2);
+        ss2 >> c >> slash >> d;
+
+        long long num = (a * d) + (c * b);
+        long long den = b * d;
+
+        long long x = num, y = den;
+        while (y != 0) {
+            long long temp = y;
+            y = x % y;
+            x = temp;
+        }
+
+        num /= x;
+        den /= x;
+
+        return to_string(num) + "/" + to_string(den);
+    }
+};
