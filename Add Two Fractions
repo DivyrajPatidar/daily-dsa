@@ -46,3 +46,32 @@ public:
         return to_string(num) + "/" + to_string(den);
     }
 };
+
+-------------------------------------------------------------------------------------------------------------------------------------------
+ANS 2
+-------------------------------------------------------------------------------------------------------------------------------------------
+class Solution {
+public:
+    string addFractions(string frac1, string frac2) {
+       // Your code goes here
+       int s1 = frac1.find('/');
+       int s2 = frac2.find('/');
+
+       long long a = stoll(frac1.substr(0,s1));
+       long long b = stoll(frac1.substr(s1+1));
+
+       long long c = stoll(frac2.substr(0,s2));
+       long long d = stoll(frac2.substr(s2+1));
+
+       long long numerator = (a*d)+(b*c);
+       long long denominator = (b*d);
+
+       long long factorial = __gcd(numerator , denominator);
+
+    numerator = numerator/factorial;
+    denominator = denominator / factorial;
+       string s = to_string(numerator) +"/"+to_string(denominator) ;
+
+       return s;
+    }
+};
