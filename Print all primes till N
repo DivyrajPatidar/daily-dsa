@@ -27,7 +27,6 @@ class Solution{
             int flag=0;
             if(n<2)
             {
-                ans.push_back(n);
                 return ans;
             }
             int i=2;
