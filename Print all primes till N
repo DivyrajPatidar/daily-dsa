@@ -1,0 +1,53 @@
+QUE:-  Print all primes till N
+-------------------------------------------------------------------------------------------------------------------------------------------
+You are given an integer n.
+Print all the prime numbers till n (including n).
+A prime number is a number that has only two divisor's 1 and the number itself.
+
+Example 1:
+Input : n = 7
+Output : [2, 3, 5, 7]
+Explanation : The number 2 has only two divisors 1 and 2.
+The number 3 has only two divisors 1 and 3.
+The number 5 has only two divisors 1 and 5.
+The number 7 has only two divisors 1 and 7.
+
+Example 2:
+Input : n = 2
+Output : [2]
+Explanation : There is only one number 2 that is a prime till 2.
+-------------------------------------------------------------------------------------------------------------------------------------------
+ANS:- 
+-------------------------------------------------------------------------------------------------------------------------------------------
+class Solution{
+    public:
+        vector<int> primeTillN(int n){
+            //your code goes here
+            vector<int>ans;
+            int flag=0;
+            if(n<2)
+            {
+                ans.push_back(n);
+                return ans;
+            }
+            int i=2;
+            while(i<=n)
+            {
+                for(int j=2;j*j<=i;j++)
+                {
+                    if(i%j==0)
+                    {
+                        flag+=1;
+                        break;
+                    }
+                }
+                if(flag==0)
+                {
+                       ans.push_back(i);
+                }
+                flag=0;
+                i++;
+            }
+   return ans;
+        }
+};
