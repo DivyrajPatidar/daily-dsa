@@ -1,0 +1,45 @@
+QUE:- Permutations in which N people can occupy R seats
+-------------------------------------------------------------------------------------------------------------------------------------------
+You are given two integers N and R representing the number of people and the number of available seats respectively. Your task is to find the number of permutations in which these N people can occupy the R seats.
+Please provide your answer with mod of (109 + 7).
+
+Example 1:
+Input: N = 5, R = 3
+Output: 60
+Explanation: P(5, 3) = 5! / (5 - 3)! = 120 / 2 = 60
+
+Example 2:
+Input: N = 6, R = 4
+Output: 360
+Explanation: P(6, 4) = 6! / (6 - 4)! = 720 / 2 = 360
+
+-------------------------------------------------------------------------------------------------------------------------------------------
+Ans:-
+-------------------------------------------------------------------------------------------------------------------------------------------
+class Solution {
+public:
+    long long permutations(int n, int r) {
+        // Your code goes here
+long long num=1;
+long long d = n-r;
+long long deno=1;
+long long factorial;
+int mod = 1e9+7;
+if(deno<0)
+{
+    return 0;
+}
+        for(int i =1;i<=n;i++)
+        {
+            num = num*i;
+        }
+for(int i = 1 ; i<=d;i++)
+{
+    deno= deno*i;
+}
+factorial = __gcd(num,deno);
+num = num/factorial;
+deno = deno/factorial;
+return (num/deno)%mod;
+    }
+};
