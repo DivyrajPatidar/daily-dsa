@@ -1,0 +1,72 @@
+Que :- Count primes in range L to R
+-------------------------------------------------------------------------------------------------------------------------------------------
+You are given an 2D array queries of dimension n*2.
+The queries[i] represents a range from queries[i][0] to queries[i][1] (include the end points).
+Return the count of prime numbers present in between each range in queries array.
+
+Example 1:
+Input : queries = [ [2, 5], [4, 7] ]
+Output : [3, 2]
+Explanation : The range 2 to 5 contains three prime numbers 2, 3, 5.
+The range 4 to 7 contains two prime numbers 5, 7.
+
+Example 2:
+Input : queries = [ [1, 7], [3, 7] ]
+Output : [4, 3]
+Explanation : The range 1 to 7 contains four prime numbers 2, 3, 5, 7.
+The range 3 to 7 contains three prime numbers 3, 5, 7.
+-------------------------------------------------------------------------------------------------------------------------------------------
+ANS:- 
+class Solution{
+    public:
+        vector<int> primesInRange(vector<vector<int>>& queries){
+        
+           int max =0 ;
+           for(int i =0 ; i<queries.size();i++)
+           {
+            if(queries[i][1]>max)
+            {
+                max = queries[i][1];
+            }
+           }
+           vector<int> s(max+1,1);//max+1 size with initial value to be 1 as prime
+           s[0] = 0;
+           s[1] = 0;
+           for(int i = 2;i*i<=max;i++)
+           {
+                if(s[i]==1)
+                {
+                    for(int j =i*i;j<=max;j=j+i)
+                    {
+                        s[j]=0;
+                    }
+                }
+           }
+
+           for(int prefix =1;prefix<=max;prefix++)
+           {
+            s[prefix]= s[prefix]+s[prefix-1];
+           }
+
+            vector<int> ans;
+            for(int i=0 ; i< queries.size();i++)
+            {
+                int l=queries[i][0];
+                int r=queries[i][1];
+
+                int count =0;
+                if(l>0)
+                {
+                    count = s[r] - s[l-1];
+
+                }
+                else
+                {
+                    count = s[r];
+                }
+
+                ans.push_back(count);
+            }
+        return ans;
+        }
+};
