@@ -1,0 +1,44 @@
+QUE :- Express Number as Sum of Two Primes
+-------------------------------------------------------------------------------------------------------------------------------------------
+Given an integer n, determine whether it can be expressed as the sum of two prime numbers.
+You must return true if such a pair exists, otherwise return false.
+
+Example 1:
+Input: n = 74
+Output: True
+Explanation: 74 = 71 + 3, and both 71 and 3 are prime numbers.
+
+Example 2:
+Input: n = 11
+Output: False
+Explanation: There are no two prime numbers whose sum is 11.
+-------------------------------------------------------------------------------------------------------------------------------------------
+QUE:-
+-------------------------------------------------------------------------------------------------------------------------------------------
+class Solution {
+public:
+    bool isSumOfTwoPrimes(int n) {
+        // Your code goes here
+    vector<int>s(n+1,1);
+    s[0]=0;
+    s[1]=0;
+    for(int i = 2;i*i<=n;i++)
+    {
+        if(s[i]==1)
+        {
+            for(int j = i*i;j<=n;j=j+i)
+            {
+                s[j]=0;
+            }
+        }
+    }
+    for(int i = 2; i<=n/2;i++)
+    {
+        if(s[i]==1&&s[n-i]==1)
+        {
+            return true;
+        }
+    }
+    return false;
+    }
+};
