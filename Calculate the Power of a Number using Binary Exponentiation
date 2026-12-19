@@ -1,0 +1,35 @@
+QUE:- Calculate the Power of a Number using Binary Exponentiation
+-------------------------------------------------------------------------------------------------------------------------------------------
+You are given two integers x and n. Your task is to calculate xn using Binary Exponentiation, and return the result modulo 10⁹ + 7.
+
+Example 1:
+Input: x = 2, n = 5
+Output: 32
+Explanation: 25 = 2 * 2 * 2 * 2 * 2 = 32
+
+Example 2:
+Input: x = 21, n = 2
+Output: 441
+Explanation: 212 = 21 * 21 = 441
+-------------------------------------------------------------------------------------------------------------------------------------------
+ANS:- 
+-------------------------------------------------------------------------------------------------------------------------------------------
+class Solution {
+public:
+    int power(long long x, long long n) {
+        // Your code goes here
+    long long ans=1;
+    long long mod = 1e9+7;
+    x=x%mod;
+        while(n>0)
+        {
+            if(n%2==1)
+            {
+                ans =(ans*x)%mod;
+            }
+            x= (x*x)%mod;
+            n=n/2;
+        }
+        return ans;
+    }
+};
