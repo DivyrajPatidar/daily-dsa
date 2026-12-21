@@ -1,0 +1,26 @@
+QUE:- Convert Binary to Decimal
+-------------------------------------------------------------------------------------------------------------------------------------------
+You are given a binary number N (represented as a string or integer). Your task is to convert it into its corresponding decimal (base-10) number.
+Example 1:
+Input: N = "1011"
+Output: 11
+Explanation: 1×2³ + 0×2² + 1×2¹ + 1×2⁰ = 8 + 0 + 2 + 1 = 11
+
+Example 2:
+Input: N = "100"
+Output: 4
+Explanation: 1×2² + 0×2¹ + 0×2⁰ = 4 + 0 + 0 = 4
+-------------------------------------------------------------------------------------------------------------------------------------------
+ANS:-
+class Solution {
+public:
+    int binaryToDecimal(string& N) {
+        // Your code goes here
+        int ans = 0;
+        for(char c : N)
+        {
+            ans = ans*2+(c-'0');
+        }
+        return ans;
+    }
+};
