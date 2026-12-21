@@ -1,0 +1,30 @@
+QUE:- Convert Decimal to Binary Number
+-------------------------------------------------------------------------------------------------------------------------------------------
+Given a non-negative decimal number N, convert it to its binary representation as a string.
+
+Example 1:
+Input: 15
+Output: 1111
+Explanation: Binary of 15 is "1111".
+
+Example 2:
+Input: 18
+Output: 10010
+Explanation: Binary of 18 is "10010".
+-------------------------------------------------------------------------------------------------------------------------------------------
+ANS:- 
+class Solution {
+public:
+    string decimalToBinary(int N) {
+        // Your code goes here
+        string ans = "";
+
+        while(N>0)
+        {
+            ans = (ans+(N%2))+'0';
+            N=N/2;
+        }
+        reverse(ans.begin(),ans.end());
+        return ans;
+    }
+};
